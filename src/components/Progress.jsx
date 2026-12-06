@@ -1,4 +1,6 @@
-export default function Progress({ step }) {
+import { memo } from "react";
+
+export default memo(function Progress({ step }) {
   const visual = step >= 3 ? 3 : step;
 
   return (
@@ -11,4 +13,4 @@ export default function Progress({ step }) {
       ))}
     </div>
   );
-}
+});

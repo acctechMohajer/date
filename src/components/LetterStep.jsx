@@ -24,14 +24,14 @@ function typeLine(el, text, quill, alive, timers) {
   return new Promise((resolve) => {
     let i = 0;
     el.textContent = "";
+    if (quill) {
+      const lineTop = el.offsetTop - 28;
+      quill.style.transform = `translate3d(0, ${lineTop}px, 0)`;
+    }
     const tick = () => {
       if (!alive.current) return resolve();
       i += 1;
       el.textContent = text.slice(0, i);
-      if (quill) {
-        const lineTop = el.offsetTop + 6;
-        quill.style.top = `${lineTop}px`;
-      }
       if (i < text.length) {
         const pause = /[،.!؟]/.test(text[i - 1]) ? 90 : 34;
         const id = setTimeout(tick, pause);
@@ -151,7 +151,7 @@ export default function LetterStep({ date, time, food, onDone, burst, theme }) {
             className={`quill${quillOn ? " is-on" : ""}`}
             ref={quillRef}
           >
-            🪶
+            <span className="quill-nib">🪶</span>
           </div>
         </div>
         <div className={envelopeClass}>
