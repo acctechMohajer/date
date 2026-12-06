@@ -1,6 +1,7 @@
+import { memo } from "react";
 import { SEASONS } from "../theme/seasons";
 
-export default function SeasonBar({ season, iranSeason, onSelect, burst }) {
+export default memo(function SeasonBar({ season, iranSeason, onSelect, burst }) {
   // این نوار فقط در حالت dev نمایش داده می‌شود و در بیلد پروداکشن (release) کاملاً مخفی است
   const isDev =
     import.meta.env.DEV ||
@@ -45,4 +46,4 @@ export default function SeasonBar({ season, iranSeason, onSelect, burst }) {
       </div>
     </nav>
   );
-}
+});

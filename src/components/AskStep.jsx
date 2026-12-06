@@ -93,9 +93,7 @@ export default function AskStep({ onYes, burst, theme }) {
           type="button"
           disabled={noDisabled}
           style={{
-            left: noPos.left,
-            top: noPos.top,
-            transform: `scale(${noScale})`,
+            transform: `translate3d(${noPos.left}px, ${noPos.top}px, 0) scale(${noScale})`,
           }}
           onMouseEnter={dodgeNo}
           onPointerDown={dodgeNo}
