@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 
 const CLOUD_SLOTS = Array.from({ length: 7 }, (_, i) => {
   const w = 90 + ((i * 23) % 140);
@@ -30,7 +30,7 @@ const FALLING_SLOTS = Array.from({ length: 9 }, (_, i) => ({
   delay: `${-((i * 1.9) % 8)}s`,
 }));
 
-export default function Sky({ theme }) {
+export default memo(function Sky({ theme }) {
   const emojis = useMemo(() => {
     const list = theme?.skyEmojis || ["🍂", "🍁", "🧡", "✨"];
     return EMOJI_SLOTS.map((slot, i) => ({
@@ -95,4 +95,4 @@ export default function Sky({ theme }) {
       ))}
     </div>
   );
-}
+});
